@@ -1,133 +1,177 @@
-# PokéMeow Tool v8.2 – Feature Overview
+# PokéMeow Automation Tool
 
-> Tài liệu này mô tả **những chức năng hiện có trong source `bot_ready_v8_2_fixed`** sau khi rà soát các module `modes/`, `helpers/`, `systems/`, `config/`, `settings.yml`, `bot.py` và các test đi kèm.
->
-> Mục tiêu của tài liệu là làm rõ **bot đang có gì**, **chức năng nào bật/tắt được**, và **chức năng nào chỉ là tùy chọn cấu hình**. Không coi các mục này là cam kết rằng mọi tài khoản/server đều hỗ trợ tất cả tính năng.
+> Unofficial single-account automation toolkit for PokéMeow on Discord.
 
----
+**PokéMeow Automation Tool** is a configurable Python automation project designed to automate repetitive PokéMeow tasks such as hunting, catching, fishing, battles, daily activities, inventory maintenance, eggs, lootboxes, releases, and other utility workflows.
 
-## 📌 Tổng quan
-
-Bot được tổ chức theo mô hình **Priority Scheduler + nhiều mode độc lập**. Các mode được xếp hàng theo độ ưu tiên và chạy theo khoảng thời gian cấu hình được.
-
-### Các mode chính trong source
-
-| Mode | Chức năng | Phím console | Mặc định |
-|---|---|---:|---:|
-| Hunting | Săn Pokémon | `h` | Bật |
-| Fishing | Câu cá | `f` | Bật |
-| Battle | Tự động chiến đấu | `b` | Bật |
-| Explore | Khám phá bản đồ | `e` | Tắt |
-| Swap | Đổi Pokémon/material | `w` | Tắt |
-| Release | Thả Pokémon trùng | `r` | Bật |
-| Checklist | Kiểm tra các tác vụ phụ | `c` | Bật |
-| Daily | Daily reward | `d` | Bật |
-| Event | Event checklist/ticket | `v` | Bật |
-| Auxiliary | Kiểm tra thông tin phụ | `a` | Bật |
-| Faction | Clan/faction | `g` | Tắt |
-| Research | Research/exchange | `x` | Tắt |
-| Maintenance | Trứng, lootbox, quest, inventory | `m` | Bật |
-
-Ngoài các mode trên, bot còn có hệ thống bắt Pokémon, chọn Ball, mua Ball, captcha, release, webhook, thống kê, anti-spam và recovery.
+> **Important:** This project is unofficial and is not affiliated with or endorsed by PokéMeow or Discord. Automated/selfbot usage may violate Discord's Terms of Service. Use at your own risk.
 
 ---
 
-# 🎯 1. Hunting – `;p`
+## ✨ Highlights
 
-## Bắt Pokémon tự động
-
-- Tự gửi lệnh hunt theo chu kỳ.
-- Đọc thông tin Pokémon xuất hiện từ message/embed.
-- Nhận diện rarity và một số trạng thái đặc biệt.
-- Tự chọn Ball theo cấu hình.
-- Có fallback khi Ball ưu tiên không còn.
-- Sau khi bắt hoặc Pokémon chạy mất, bot tiếp tục chu kỳ.
-
-## 🎯 Hệ thống ưu tiên Ball
-
-Source hiện có nhiều tầng cấu hình:
-
-- Ball theo rarity.
-- Ball riêng cho Pokémon có held item.
-- Ball riêng cho một số held item đặc biệt.
-- Ball cho Daily Hunt.
-- Ball cho Faction Hunt.
-- Ball riêng cho từng Pokémon.
-- Priority Pokémon.
-- Fallback Ball khi Ball ưu tiên không khả dụng.
-
-### Rarity mapping hiện tại trong `settings.yml`
-
-| Rarity | Ball mặc định |
-|---|---|
-| Common | Poké Ball |
-| Uncommon | Great Ball |
-| Rare | Great Ball |
-| Super Rare | Ultra Ball |
-| Legendary | Master Ball |
-| Shiny | Master Ball |
-| Golden | Master Ball |
-
-> Mapping có thể được thay đổi trong `settings.yml`. Các cấu hình Pokémon cụ thể có thể override mapping rarity.
-
-## 🏹 Daily Hunt
-
-- Đọc target Daily Hunt từ message của PokéMeow.
-- Theo dõi trạng thái đã hoàn thành/chưa hoàn thành.
-- Có hỗ trợ message dạng embed và content.
-- Có `;h reroll` theo cấu hình khi cần.
-- Có cơ chế chống việc cùng một Daily Hunt bị xử lý hai lần.
-
-## 🛡️ Faction Hunt
-
-Có hệ thống riêng cho Faction Hunt:
-
-- Nhận diện faction.
-- Cấu hình Ball cho faction của mình.
-- Cấu hình Ball cho faction khác.
-- Whitelist rarity.
-- Có thể bật/tắt bắt faction khác.
+- 🎯 Automated Pokémon hunting and catching
+- 🎣 Automated fishing
+- 🎯 Rarity-based Poké Ball selection with configurable fallback
+- 🛒 Automatic Poké Ball purchasing
+- 🏆 Daily Hunt support, including reroll handling
+- ⚔️ Battle automation with configurable HP thresholds
+- 🗺️ Explore automation with map and step limits
+- 🔄 Pokémon/material swap automation
+- ♻️ Duplicate release workflow with release-lock handling
+- 🥚 Egg monitoring, hatching and holding workflow
+- 🎁 Lootbox handling
+- 📋 Daily / Quest / Checklist / Event workflows
+- 🏴 Faction / clan utilities
+- 🔬 Research exchange automation
+- 🧰 Inventory parsing and maintenance
+- 🛡️ Anti-band / cooldown / recovery helpers
+- 🔐 Captcha-service integration
+- 🌟 Rare Pokémon notifications, pinning and `;m view <name>`
+- 📊 Catch/session statistics
+- 🔔 Discord webhook notifications
+- 🎛️ Configurable scheduler and mode priorities
+- 🖥️ Console hotkeys for starting/stopping modes
 
 ---
 
-# 🎣 2. Fishing – `;f`
+## 🧩 Feature Overview
 
-- Tự động câu cá.
-- Phân tích trạng thái nước.
-- Nhận diện Pokémon từ kết quả câu.
-- Chọn Ball theo rarity và fallback.
-- Theo dõi token/kết quả câu.
-- Có auto-buy Ball khi cấu hình cho phép.
-- Có xử lý trường hợp footer của lệnh fish không hiển thị đầy đủ các loại Ball để tránh mua nhầm.
+| System | Status | Description |
+|---|:---:|---|
+| Hunting | ✅ | Automated Pokémon encounter/catch loop |
+| Fishing | ✅ | Automated fishing workflow |
+| Ball Selection | ✅ | Selects balls from rarity and custom mappings |
+| Auto Buy | ✅ | Purchases configured balls when inventory is low |
+| Daily | ✅ | Daily rewards and daily-related checks |
+| Daily Hunt | ✅ | Checks hunt target and supports reroll |
+| Battle | ✅ | NPC/league battle automation using HP heuristics |
+| Explore | ✅ | Explore maps with configurable step limits |
+| Swap | ✅ | Material/token based swap workflow |
+| Release | ✅ | Duplicate release with lock/unlock handling |
+| Eggs | ✅ | Detects ready eggs and handles hatch/hold workflow |
+| Lootbox | ✅ | Lootbox checking and related maintenance actions |
+| Checklist | ✅ | Periodic checklist/task handling |
+| Quest | ✅ | Quest checks and configurable reroll keywords |
+| Event | ✅ | Event checklist and optional ticket purchasing |
+| Faction | ✅ | Faction/clan checks and optional donation |
+| Research | ✅ | Research exchange for configured materials |
+| Auxiliary | ✅ | Periodic utility checks |
+| Maintenance | ✅ | Inventory, egg, lootbox and resource maintenance |
+| Rare Handler | ✅ | Notifications/pinning/view for configured rarities |
+| Captcha | ✅* | External/local solver endpoint integration |
+| Webhook | ✅ | Configurable Discord webhook notifications |
+| Statistics | ✅ | Catch/session/error/recovery statistics |
+| Recovery | ✅ | Retry, cooldown and recovery helpers |
 
-### Water state được hỗ trợ
-
-- GOLD
-- INTENSE
-- STRONG
-- CALM
-- MODERATE
+`*` Captcha solving requires a compatible external service.
 
 ---
 
-# ⚔️ 3. Battle – `;b`
+## 🎯 Ball Selection
 
-Battle mode có AI chiến đấu theo heuristic.
+Ball selection is configurable in `settings.yml`.
 
-### Chức năng
+The project supports:
 
-- Đọc trạng thái trận đấu.
-- Chọn Pokémon.
-- Chọn move.
-- Chuyển Pokémon khi cần.
-- Có điều kiện forfeit.
-- Có ngưỡng HP để switch.
-- Hỗ trợ battle NPC.
-- Hỗ trợ chế độ single NPC.
-- Có tùy chọn league progression.
-- Có NPC ID và NPC max cấu hình được.
+- Rarity → ball mappings
+- Pokémon-specific ball mappings
+- Held-item → ball mappings
+- Priority Pokémon mappings
+- Faction-specific ball mappings
+- Fallback handling when the preferred ball is unavailable
+- Automatic shop purchasing based on thresholds
 
-### Cấu hình hiện tại
+Example configuration:
+
+```yaml
+rarity_ball_mapping:
+  Golden:
+    regular_ball: masterball
+    with_item_ball: masterball
+
+  Legendary:
+    regular_ball: masterball
+    with_item_ball: masterball
+
+  Shiny:
+    regular_ball: masterball
+    with_item_ball: masterball
+
+  Super Rare:
+    regular_ball: ultraball
+    with_item_ball: ultraball
+
+  Rare:
+    regular_ball: greatball
+    with_item_ball: greatball
+
+  Uncommon:
+    regular_ball: greatball
+    with_item_ball: greatball
+
+  Common:
+    regular_ball: pokeball
+    with_item_ball: greatball
+```
+
+You can customize this mapping without changing the core hunting logic.
+
+---
+
+## 🌟 Rare Pokémon Handling
+
+Configured rarities can trigger special handling such as:
+
+- Webhook notification
+- Pinning rare messages
+- `;m view <pokemon>` lookup
+- Custom Pokémon notifications
+- Post-rare anti-band/decoy handling
+
+Example:
+
+```yaml
+notify_rarities:
+  - Golden
+  - Legendary
+  - Shiny
+  - Super Rare
+
+pin_rare: true
+```
+
+The `;m view` action is intentionally generated with an explicit Pokémon name rather than using a bare `;m view`.
+
+---
+
+## 🥚 Eggs & Lootboxes
+
+Maintenance includes periodic checks for:
+
+- Eggs
+- Ready-to-hatch status
+- Egg holding
+- Lootboxes
+- Repels
+- Grazz Berries
+- Other configured inventory resources
+
+Example configuration:
+
+```yaml
+egg_auto_hold: true
+lootbox_auto_repel: true
+lootbox_auto_grazz: true
+```
+
+---
+
+## ⚔️ Battle Automation
+
+Battle automation supports configurable NPC/league behavior and HP thresholds.
+
+Example:
 
 ```yaml
 battle_mode: solo
@@ -137,601 +181,386 @@ battle_forfeit_hp: 0.18
 battle_switch_hp: 0.35
 ```
 
-> Đây là AI/heuristic của source hiện tại, không nên mô tả thành hệ thống tính damage hoàn chỉnh như một engine battle đầy đủ.
+The battle system uses **heuristic HP-based decisions**. It should not be described as a complete type/STAB/damage-calculation AI.
 
 ---
 
-# 🗺️ 4. Explore – `;exp` / `;explore`
+## 🗺️ Explore
 
-- Tự di chuyển trên bản đồ.
-- Theo dõi vị trí X/Y.
-- Di chuyển theo pattern snake/zigzag.
-- Tự chọn hướng dựa trên button hiện có.
-- Hỗ trợ nhiều map.
-- Có giới hạn số bước.
-- Có xử lý encounter trong quá trình explore.
-- Có Ball config riêng/fallback.
-- Có auto-restock khi hết Ball giữa quá trình explore.
-
-### Map có thể cấu hình
-
-Ví dụ trong source:
-
-- `gm1`
-- `gm2`
-- `fire_map_1`
-- `fire_map_2`
-- `water_map_1`
-- `water_map_three`
-
----
-
-# 🔄 5. Swap – `;swap`
-
-- Tự đổi các Pokémon/material được cấu hình.
-- Có danh sách material cần swap.
-- Có ngưỡng token tối thiểu.
-- Chỉ chạy khi mode Swap được bật.
-
----
-
-# 🗑️ 6. Release – `;r d`
-
-Hệ thống release duplicate Pokémon.
-
-### Chức năng
-
-- Gửi lệnh duplicate release.
-- Hỗ trợ UI preview mới.
-- Đọc số Pokémon cần release.
-- Hỗ trợ unlock release lock trước khi xử lý.
-- Kiểm tra kết quả release.
-- Có cơ chế bỏ qua khi không có duplicate Pokémon hợp lệ.
-- Có xử lý khi release bị khóa.
-
----
-
-# 🎁 7. Lootbox – `;lb all`
-
-- Kiểm tra số lượng lootbox từ inventory.
-- Nếu đủ điều kiện, tự mở lootbox.
-- Có xử lý trường hợp không parse được lootbox.
-- Có giới hạn `min_lootbox` để tránh mở khi số lượng quá thấp.
-
-### Auto Repel / Auto Grazz
-
-Source có cấu hình:
+Explore supports configurable maps and a maximum step count.
 
 ```yaml
-lootbox_auto_repel: true
-lootbox_auto_grazz: true
-```
+explore_max_steps: 75
 
-Maintenance cũng có logic xử lý trực tiếp:
-
-- Repel: `;repel use`
-- Grazz: `;grazz all`
-
-Bot phân biệt trường hợp inventory có marker `[N uses left]` với trường hợp chỉ có số lượng item để tránh gửi lệnh sử dụng lặp lại không cần thiết.
-
----
-
-# 🥚 8. Egg System
-
-- Kiểm tra trạng thái trứng.
-- Parse nhiều format của `;inv`.
-- Nhận diện trạng thái ready-to-hatch.
-- Có handler realtime cho thông báo:
-  - Pokémon egg đã sẵn sàng nở.
-- Khi nhận đúng thông báo ready-to-hatch, bot có thể xử lý hatch ngay.
-- Có `egg_auto_hold` để cấu hình giữ trứng.
-- Có theo dõi hatch result.
-- Có notification cho hatch đặc biệt khi được bật.
-
-### Lệnh được source sử dụng
-
-```text
-;egg hatch
-;egg hold
+explore_maps:
+  - gm1
+  - gm2
+  - fire_map_1
+  - fire_map_2
+  - water_map_1
+  - water_map_three
 ```
 
 ---
 
-# 📋 9. Daily / Quest / Checklist
+## 🏴 Faction & 🔬 Research
 
-## Daily
+Faction features include:
 
-- Tự kiểm tra Daily.
-- Nhận daily reward.
-- Theo dõi thời gian reset.
+- Faction/clan status checks
+- Optional automatic donation
+- Faction hunt support
+- Configurable rarity whitelist
+- Faction-specific ball selection
 
-## Quest
-
-- Đọc danh sách quest.
-- Kiểm tra quest phù hợp.
-- Parse số scroll còn lại.
-- Có reroll quest.
-- Có keyword whitelist cho reroll.
-
-## Checklist
-
-Checklist có weighted command selection để kiểm tra các tác vụ phụ theo tần suất khác nhau.
-
-Các command hiện được dùng trong checklist gồm các nhóm như:
-
-- `;daily`
-- `;q`
-- `;cb`
-- `;vote`
-- `;egg`
-- `;buddy`
-- `;e cl`
-
-` ;h ` không được checklist gọi lại để tránh tạo duplicate Daily Hunt/spawn check.
+Research supports configurable exchanges for materials, relics, fossils and valuable items.
 
 ---
 
-# 🎪 10. Event
+## 🛠️ Maintenance & Inventory
 
-- Kiểm tra Event checklist.
-- Đọc trạng thái event.
-- Có tùy chọn mua event ticket.
-- Command mua ticket có thể cấu hình.
+The maintenance layer coordinates periodic checks instead of requiring every subsystem to constantly query the inventory.
 
-Ví dụ mặc định:
+It can inspect and act on:
 
-```text
-;shop buy ticket
-```
-
----
-
-# 🏴 11. Faction / Clan
-
-- Kiểm tra clan stats.
-- Kiểm tra faction.
-- Có tùy chọn auto donate.
-- Có cấu hình số coin donate.
-- Faction Hunt có whitelist riêng về rarity/Ball.
-
----
-
-# 🔬 12. Research
-
-Research mode hỗ trợ:
-
-- Kiểm tra Research.
-- Parse số lượng vật phẩm có giá trị.
-- Tự exchange relic nếu bật.
-- Tự exchange fossil nếu bật.
-- Nâng cấp sang loại lớn hơn khi cấu hình cho phép.
-- Exchange vật phẩm sang PC theo ngưỡng.
-
-Các nhóm vật phẩm được cấu hình gồm:
-
-- Nugget / Big Nugget
-- Pearl / Big Pearl
-- Star Piece
-- Comet Shard
-- Một số relic/fossil tùy cấu hình.
-
----
-
-# 🛒 13. Shop & Auto Buy Ball
-
-Shop system không chỉ mua khi Ball bằng 0.
-
-### Có thể cấu hình
-
-- Threshold.
-- Số lượng mua min/max.
-- Giá tối đa.
-- Loại Ball.
-- Budget.
-- Delay giữa các lần mua.
-
-### Ball hỗ trợ trong shop config
-
-- Poké Ball
-- Great Ball
-- Ultra Ball
-- Master Ball
-- Premier Ball
-- Dusk Ball
-- Beast Ball
-
-Bot có kiểm tra inventory/ball footer trước khi mua và bỏ qua loại Ball không thực sự xuất hiện trong context hiện tại để hạn chế false-positive.
-
----
-
-# 📦 14. Inventory Parser & Maintenance
-
-Maintenance là một trong các hệ thống trung tâm của source.
-
-Nó có thể kiểm tra và xử lý:
-
-- Inventory.
-- Lootbox.
-- Eggs.
-- Repel.
-- Grazz Berries.
-- Quest.
-- Daily Hunt.
-- Các tác vụ maintenance khác.
-
-### Inventory parser
-
-Có parser riêng trong `helpers/inventory_parse.py` để xử lý nhiều format của `;inv`.
-
-Source có khả năng parse các nhóm item như:
-
-- Balls
+- Ball inventory
 - Eggs
-- Repels
-- Super/Max Repels
-- Grazz Berries
-- Honey
 - Lootboxes
-- Các vật phẩm khác.
+- Repels
+- Grazz Berries
+- Quest/checklist state
+- Daily Hunt state
+- Other configured resources
+
+Inventory parsing supports multiple inventory-page responses and extracts item counts from the returned text.
 
 ---
 
-# 📣 15. Rare Handler / Notification
+## 🔔 Notifications
 
-Rare handler có thể xử lý các Pokémon đáng chú ý.
+Webhook notifications can be configured for:
 
-### Rarity notification mặc định
+- Rare Pokémon
+- Captcha events
+- Egg hatch events
+- Session events
+- Custom Pokémon
+- Other configured notifications
+
+Example:
 
 ```yaml
-notify_rarities:
-  - Golden
-  - Legendary
-  - Shiny
-  - Super Rare
+notify_enabled: true
+notify_custom_pokemon: true
+notify_captcha: true
+notify_egg_hatch: true
+
+custom_notify_pokemon: []
 ```
 
-### Có thể
+**Never commit a real webhook URL to GitHub.** Store secrets in environment variables or a private local configuration file.
 
-- Pin rare.
-- Gửi webhook.
-- Forward encounter nếu bật.
-- Thông báo Pokémon custom.
-- Chỉ xem thông tin Pokémon khi có **tên Pokémon cụ thể**.
+---
 
-### `;m view`
+## ⚙️ Configuration
 
-Source **không chủ động gửi bare `;m view`**.
+The project uses:
 
-Khi đủ điều kiện, command được tạo theo dạng:
+- `.env` for account/session/environment configuration
+- `settings.yml` for behavior and automation settings
+
+Copy the template:
+
+```bash
+cp .env.example .env
+```
+
+Then configure at minimum:
+
+```env
+DISCORD_TOKEN=your_discord_user_token_here
+CHANNEL_ID=123456789012345678
+
+ENABLE_HUNTING=True
+ENABLE_FISHING=True
+ENABLE_AUTO_BUY_BALLS=True
+ENABLE_RELEASE=True
+ENABLE_BATTLE=True
+ENABLE_DAILY=True
+ENABLE_AUXILIARY=True
+ENABLE_MAINTENANCE=True
+ENABLE_CHECKLIST=True
+ENABLE_EVENT=True
+```
+
+Optional systems:
+
+```env
+ENABLE_EXPLORE=False
+ENABLE_SWAP=False
+ENABLE_FACTION=False
+ENABLE_RESEARCH=False
+```
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/pokemeow-tool.git
+cd pokemeow-tool
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Linux / Termux**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows**
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and `settings.yml`.
+
+### 5. Start
+
+```bash
+python main.py
+```
+
+---
+
+## 📱 Termux
+
+The project can be run from an Android device using Termux, provided the required Python dependencies work in the user's environment.
+
+Typical setup:
+
+```bash
+pkg update
+pkg install python git
+git clone https://github.com/YOUR_USERNAME/pokemeow-tool.git
+cd pokemeow-tool
+pip install -r requirements.txt
+python main.py
+```
+
+---
+
+## 🎛️ Console Controls
+
+The project includes console-side mode controls and status/statistics handling.
+
+The exact enabled modes are controlled through `.env` and the scheduler configuration.
+
+Common controls include:
+
+| Key | Purpose |
+|---|---|
+| `h` | Hunting |
+| `f` | Fishing |
+| `b` | Battle |
+| `e` | Explore |
+| `w` | Swap |
+| `r` | Release |
+| `c` | Checklist |
+| `d` | Daily |
+| `v` | Event |
+| `a` | Auxiliary |
+| `g` | Faction |
+| `x` | Research |
+| `m` | Maintenance |
+| `s` | Statistics |
+| `p` | Pause |
+
+---
+
+## 🧠 Architecture
+
+The project is organized into independent systems:
 
 ```text
-;m view <pokemon_name>
+pokemeow-tool/
+├── main.py
+├── bot.py
+├── settings.py
+├── settings.yml
+├── .env.example
+│
+├── modes/
+│   ├── pokemon.py
+│   ├── fish.py
+│   ├── battle.py
+│   ├── daily.py
+│   ├── eggs.py
+│   ├── lootbox.py
+│   ├── release.py
+│   ├── maintenance.py
+│   ├── quest.py
+│   ├── checklist.py
+│   ├── event.py
+│   ├── faction.py
+│   ├── research.py
+│   ├── explore.py
+│   ├── swap.py
+│   └── auxiliary.py
+│
+├── systems/
+│   ├── ball_selection.py
+│   ├── daily_hunt.py
+│   └── faction_hunt.py
+│
+├── helpers/
+│   ├── recovery.py
+│   ├── retry.py
+│   ├── antiband.py
+│   ├── rare_handler.py
+│   ├── inventory_parse.py
+│   ├── webhook.py
+│   └── ...
+│
+├── config/
+├── validators/
+└── tests/
 ```
 
-Điều này tránh gửi command thiếu tên Pokémon.
+This separation makes individual systems easier to configure, test and maintain.
 
 ---
 
-# 🤖 16. Captcha System
+## 🧪 Testing
 
-Source có captcha service riêng.
+The repository contains tests for important subsystems, including:
 
-### Chức năng
+- Ball selection
+- Strict rarity/ball mapping
+- Lootbox commands
+- Release behavior when no duplicates are available
+- Inventory maintenance
+- V3-related systems
 
-- Gửi captcha đến solver.
-- Retry khi solve thất bại.
-- Theo dõi attempt.
-- Có timeout.
-- Có xử lý lỗi download/HTTP.
-- Có thông báo captcha.
-- Có thể pause queue trong thời gian captcha được xử lý.
+Run:
 
-Captcha URL được cấu hình qua settings/environment.
+```bash
+pytest
+```
 
 ---
 
-# 🧠 17. Priority Scheduler
+## 🔐 Security
 
-Toàn bộ mode không chạy hoàn toàn độc lập mà đi qua scheduler.
+Before making the repository public:
 
-### Ưu tiên hiện tại
+- Never commit `.env`
+- Never commit Discord tokens
+- Never commit real webhook URLs
+- Never commit API keys
+- Review `settings.yml` for secrets
+- Rotate any credential that has already been exposed
+
+Recommended `.gitignore`:
+
+```gitignore
+.env
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+```
+
+---
+
+## ⚠️ Disclaimer
+
+This is an **unofficial community project**.
+
+PokéMeow and Discord are trademarks/services of their respective owners. This project is not affiliated with, sponsored by, or endorsed by them.
+
+Automated/selfbot behavior may violate Discord's Terms of Service and/or the rules of the service being automated. You are responsible for how you use this software.
+
+---
+
+## 📌 Project Positioning
+
+Suggested short description:
+
+> **A configurable Python automation toolkit for PokéMeow — hunting, fishing, ball selection, battles, daily tasks, eggs, lootboxes, inventory maintenance, notifications and more.**
+
+Suggested repository title:
+
+> **PokéMeow Automation Tool — Discord Pokémon Bot Toolkit**
+
+---
+
+## 🔎 Suggested GitHub Topics / SEO Keywords
+
+Use these as **GitHub repository Topics** rather than stuffing them into the README:
 
 ```text
-10  Hunting
-15  Fishing
-25  Battle
-35  Explore
-45  Swap
-55  Release
-60  Checklist
-65  Daily
-68  Event
-70  Auxiliary
-72  Faction
-75  Research
-80  Maintenance
+pokemeow
+pokemeow-tool
+pokemeow-bot
+pokemeow-automation
+pokemon
+pokemon-bot
+discord
+discord-bot
+discord-automation
+pokemon-automation
+pokemon-catcher
+pokemon-hunting
+python
+python-bot
+automation
+termux
+discord-selfbot
+pokemeow-automation
 ```
 
-Số càng thấp = ưu tiên càng cao.
+### Recommended primary keywords
 
-Scheduler hỗ trợ:
+If you want to prioritize only a few:
 
-- Interval theo từng mode.
-- Pause/resume mode.
-- Kiểm tra shutdown.
-- Không để các mode chính tranh chấp command một cách tùy tiện.
-
----
-
-# 🛡️ 18. Anti-band / Timing / Recovery
-
-Source có lớp xử lý trạng thái và lỗi nhằm giúp session không bị văng ngay khi gặp tình huống bất thường.
-
-### Có xử lý
-
-- Rate limit.
-- Maintenance.
-- Temporary ban.
-- Permanent ban.
-- Captcha.
-- Command overlap.
-- Retry/recovery.
-- Shutdown/finalize session.
-- Idle revive.
-
-### Randomized timing
-
-Nhiều thao tác có min/max delay trong settings, ví dụ:
-
-- Click delay.
-- Hunt interval.
-- Fish interval.
-- Shop delay.
-- Captcha delay.
-- Auxiliary/checklist interval.
-
-> Các cơ chế này được mô tả ở đây như **hệ thống timing/recovery của phần mềm**, không phải cam kết tránh mọi hình thức hạn chế của nền tảng.
+1. `pokemeow`
+2. `pokemeow-tool`
+3. `pokemeow-automation`
+4. `pokemon-automation`
+5. `pokemon-bot`
+6. `discord-automation`
+7. `pokemeow-bot`
+8. `python`
+9. `termux`
+10. `pokemon-catcher`
 
 ---
 
-# 📊 19. Statistics & Logging
+## ⭐ Why this repository?
 
-Bot có session statistics và logger riêng.
+A single configurable project for users who want to automate repetitive PokéMeow workflows while keeping the automation logic modular and configurable.
 
-Có thể theo dõi các nhóm dữ liệu như:
-
-- Pokémon bắt được.
-- Rarity.
-- Kết quả battle.
-- Fishing.
-- Egg hatch.
-- Captcha.
-- Explore steps.
-- Coins/reward.
-- Command execution.
-- Session uptime.
-
-Log cũng phân biệt nhiều trạng thái:
-
-- Encounter.
-- Caught.
-- Escaped.
-- Error.
-- Maintenance.
-- Captcha.
-- Vote.
-- Rare/Shiny/Golden/Mega.
-
----
-
-# 🔔 20. Webhook & Notifications
-
-Có hệ thống webhook riêng cho các sự kiện quan trọng.
-
-Có thể cấu hình:
-
-- Rare Pokémon.
-- Captcha.
-- Daily encounter limit.
-- Session ended.
-- Custom Pokémon.
-- Egg hatch.
-- Encounter forwarding.
-
-Các notification có thể bật/tắt trong settings.
-
----
-
-# 🧰 21. Auxiliary System
-
-Auxiliary mode thực hiện các kiểm tra phụ theo weighted/random schedule.
-
-Các nhóm kiểm tra hiện có trong source:
-
-- Catchbot info `;cb`
-- Quest `;q`
-- Coin `;coin`
-- World Boss `;wb`
-- Team `;team`
-- Moves `;moves`
-- Box `;box`
-- Clan stats `;clan stats`
-- Item `;i`
-- Event checklist `;e cl`
-- Buddy `;buddy`
-- Stats `;stats`
-- Egg `;egg`
-- Vote `;vote`
-
-Có thêm inventory/status browsing được xử lý riêng để tránh tranh chấp với Maintenance.
-
----
-
-# ⚙️ 22. Configuration
-
-Source sử dụng `settings.yml` để điều chỉnh hành vi.
-
-Một số nhóm cấu hình chính:
-
-### Hunting
-
-- Ball theo rarity.
-- Ball theo held item.
-- Daily Hunt Ball.
-- Faction Ball.
-- Priority Pokémon.
-- Custom Pokémon.
-
-### Shop
-
-- Budget.
-- Ball threshold.
-- Purchase amount.
-- Max price.
-- Shop delay.
-
-### Battle
-
-- NPC.
-- Battle mode.
-- Switch HP.
-- Forfeit HP.
-
-### Explore
-
-- Map list.
-- Max steps.
-
-### Maintenance
-
-- Egg auto hold.
-- Lootbox auto repel.
-- Lootbox auto grazz.
-- Idle revive.
-
-### Notification
-
-- Rare rarity list.
-- Custom Pokémon.
-- Captcha.
-- Egg hatch.
-- Webhook/forwarding.
-
----
-
-# 🧪 23. Tests đi kèm source
-
-Source hiện có test cho các phần quan trọng như:
-
-- Ball selection.
-- Strict rarity Ball.
-- Inventory maintenance.
-- Lootbox commands.
-- Release khi inventory không có duplicate.
-- Các hệ thống v3.
-
-Các test này giúp kiểm tra những phần logic nhạy cảm trước khi chạy source.
-
----
-
-# ⌨️ 24. Console Hotkeys
-
-Trong lúc bot chạy:
-
-```text
-h  → bật/tắt Hunting
-f  → bật/tắt Fishing
-b  → bật/tắt Battle
-e  → bật/tắt Explore
-w  → bật/tắt Swap
-r  → bật/tắt Release
-c  → bật/tắt Checklist
-d  → bật/tắt Daily
-v  → bật/tắt Event
-a  → bật/tắt Auxiliary
-g  → bật/tắt Faction
-x  → bật/tắt Research
-m  → bật/tắt Maintenance
-s  → xem thống kê session
-p  → tạm dừng / tiếp tục
-Ctrl+C → dừng bot
-```
-
----
-
-# 🔎 25. Tóm tắt khả năng của source
-
-## Có sẵn
-
-- ✅ Hunting
-- ✅ Fishing
-- ✅ Ball selection theo nhiều tầng
-- ✅ Daily Hunt
-- ✅ Faction Hunt
-- ✅ Battle
-- ✅ Explore
-- ✅ Swap
-- ✅ Release duplicate
-- ✅ Daily
-- ✅ Quest
-- ✅ Checklist
-- ✅ Event
-- ✅ Research
-- ✅ Shop / auto-buy
-- ✅ Egg management
-- ✅ Lootbox
-- ✅ Repel / Grazz maintenance logic
-- ✅ Inventory parsing
-- ✅ Captcha service
-- ✅ Priority Scheduler
-- ✅ Logging / statistics
-- ✅ Webhook / notification
-- ✅ Recovery / rate-limit / maintenance handling
-
-## Tùy chọn / phụ thuộc cấu hình
-
-- ⚙️ Explore
-- ⚙️ Swap
-- ⚙️ Faction
-- ⚙️ Research
-- ⚙️ Auto donate
-- ⚙️ Event ticket purchase
-- ⚙️ Auto hold egg
-- ⚙️ Auto repel / auto grazz
-- ⚙️ Webhook / forwarding
-- ⚙️ Desktop notification
-
----
-
-# ⚠️ Ghi chú quan trọng
-
-Tài liệu này được viết theo **source thực tế của bản v8.2**, không lấy nguyên danh sách tính năng từ một README cũ rồi coi tất cả là đã hoạt động.
-
-Một số tính năng có thể phụ thuộc:
-
-1. Cấu hình trong `settings.yml`.
-2. Format message/embed hiện tại của PokéMeow.
-3. Quyền truy cập Discord/channel.
-4. Captcha service.
-5. Số lượng item/Ball thực tế trong inventory.
-6. Trạng thái server hoặc command của PokéMeow.
-
-Vì vậy nên xem đây là **Feature Overview của source**, còn trạng thái vận hành thực tế cần được kiểm tra bằng test/runtime trên môi trường sử dụng.
-
----
-
-## 📦 Source được rà soát
-
-`bot_ready_v8_2_fixed.zip`
-
-Các khu vực chính đã đối chiếu:
-
-- `bot.py`
-- `main.py`
-- `modes/`
-- `helpers/`
-- `systems/`
-- `config/`
-- `settings.py`
-- `settings.yml`
-- `tests/`
+If you find the project useful, consider giving it a ⭐ on GitHub.

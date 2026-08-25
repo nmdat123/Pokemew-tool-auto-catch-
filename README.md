@@ -1,253 +1,131 @@
-# PokéMeow Automation Tool
+# 🎮 PokéMeow Tool
 
-> Unofficial single-account automation toolkit for PokéMeow on Discord.
+> 🇬🇧 Discord automation toolkit for PokéMeow — hunting, catching, inventory, balls, eggs, lootboxes, fishing, battles, daily tasks and notifications.  
+> 🇻🇳 Bộ công cụ tự động hóa PokéMeow trên Discord — săn bắt Pokémon, quản lý Ball, inventory, trứng, lootbox, câu cá, battle, nhiệm vụ hằng ngày và thông báo.
 
-**PokéMeow Automation Tool** is a configurable Python automation project designed to automate repetitive PokéMeow tasks such as hunting, catching, fishing, battles, daily activities, inventory maintenance, eggs, lootboxes, releases, and other utility workflows.
-
-> **Important:** This project is unofficial and is not affiliated with or endorsed by PokéMeow or Discord. Automated/selfbot usage may violate Discord's Terms of Service. Use at your own risk.
-
----
-
-## ✨ Highlights
-
-- 🎯 Automated Pokémon hunting and catching
-- 🎣 Automated fishing
-- 🎯 Rarity-based Poké Ball selection with configurable fallback
-- 🛒 Automatic Poké Ball purchasing
-- 🏆 Daily Hunt support, including reroll handling
-- ⚔️ Battle automation with configurable HP thresholds
-- 🗺️ Explore automation with map and step limits
-- 🔄 Pokémon/material swap automation
-- ♻️ Duplicate release workflow with release-lock handling
-- 🥚 Egg monitoring, hatching and holding workflow
-- 🎁 Lootbox handling
-- 📋 Daily / Quest / Checklist / Event workflows
-- 🏴 Faction / clan utilities
-- 🔬 Research exchange automation
-- 🧰 Inventory parsing and maintenance
-- 🛡️ Anti-band / cooldown / recovery helpers
-- 🔐 Captcha-service integration
-- 🌟 Rare Pokémon notifications, pinning and `;m view <name>`
-- 📊 Catch/session statistics
-- 🔔 Discord webhook notifications
-- 🎛️ Configurable scheduler and mode priorities
-- 🖥️ Console hotkeys for starting/stopping modes
+**Languages / Ngôn ngữ:** [🇬🇧 English](#-english) · [🇻🇳 Tiếng Việt](#-tiếng-việt)
 
 ---
 
-## 🧩 Feature Overview
+# 🇬🇧 English
 
-| System | Status | Description |
-|---|:---:|---|
-| Hunting | ✅ | Automated Pokémon encounter/catch loop |
-| Fishing | ✅ | Automated fishing workflow |
-| Ball Selection | ✅ | Selects balls from rarity and custom mappings |
-| Auto Buy | ✅ | Purchases configured balls when inventory is low |
-| Daily | ✅ | Daily rewards and daily-related checks |
-| Daily Hunt | ✅ | Checks hunt target and supports reroll |
-| Battle | ✅ | NPC/league battle automation using HP heuristics |
-| Explore | ✅ | Explore maps with configurable step limits |
-| Swap | ✅ | Material/token based swap workflow |
-| Release | ✅ | Duplicate release with lock/unlock handling |
-| Eggs | ✅ | Detects ready eggs and handles hatch/hold workflow |
-| Lootbox | ✅ | Lootbox checking and related maintenance actions |
-| Checklist | ✅ | Periodic checklist/task handling |
-| Quest | ✅ | Quest checks and configurable reroll keywords |
-| Event | ✅ | Event checklist and optional ticket purchasing |
-| Faction | ✅ | Faction/clan checks and optional donation |
-| Research | ✅ | Research exchange for configured materials |
-| Auxiliary | ✅ | Periodic utility checks |
-| Maintenance | ✅ | Inventory, egg, lootbox and resource maintenance |
-| Rare Handler | ✅ | Notifications/pinning/view for configured rarities |
-| Captcha | ✅* | External/local solver endpoint integration |
-| Webhook | ✅ | Configurable Discord webhook notifications |
-| Statistics | ✅ | Catch/session/error/recovery statistics |
-| Recovery | ✅ | Retry, cooldown and recovery helpers |
+## 📌 Introduction
 
-`*` Captcha solving requires a compatible external service.
+**PokéMeow Tool** is a Python-based automation toolkit designed to assist with repetitive tasks in PokéMeow on Discord.
 
----
+The project focuses on automating and monitoring hunting, catching, inventory resources, balls, eggs, lootboxes, fishing, battles, daily tasks and maintenance workflows according to the configured settings.
 
-## 🎯 Ball Selection
+> ⚠️ This is an unofficial community project and is not affiliated with or endorsed by PokéMeow, Discord, or their respective owners.
 
-Ball selection is configurable in `settings.yml`.
+## ✨ Features
 
-The project supports:
+### 🎯 Hunting & Catching
 
-- Rarity → ball mappings
-- Pokémon-specific ball mappings
-- Held-item → ball mappings
-- Priority Pokémon mappings
-- Faction-specific ball mappings
-- Fallback handling when the preferred ball is unavailable
-- Automatic shop purchasing based on thresholds
+- Automatically monitor Pokémon encounters.
+- Prioritize Pokémon according to rarity and configured rules.
+- Support multiple Poké Ball types.
+- Configurable Ball priority.
+- Support handling rare Pokémon, Super Rare, Legendary and Shiny according to configuration.
+- Track catch rate and rarity streaks.
+- Support Daily Hunt targets.
+- Support hunt reroll when configured.
 
-Example configuration:
+### 🎱 Ball Management
 
-```yaml
-rarity_ball_mapping:
-  Golden:
-    regular_ball: masterball
-    with_item_ball: masterball
+Supports multiple ball types, including:
 
-  Legendary:
-    regular_ball: masterball
-    with_item_ball: masterball
+- Poké Ball
+- Great Ball
+- Ultra Ball
+- Master Ball
+- Premier Ball
+- Net Ball
+- Heavy Ball
+- Dive Ball
+- and other supported Poké Balls available to the source.
 
-  Shiny:
-    regular_ball: masterball
-    with_item_ball: masterball
+Ball selection can be configured according to the project's priority rules.
 
-  Super Rare:
-    regular_ball: ultraball
-    with_item_ball: ultraball
+### 🟢 Repel & GRAzz
 
-  Rare:
-    regular_ball: greatball
-    with_item_ball: greatball
+- Monitor Repel inventory.
+- Support automatic Repel usage.
+- Read `uses left` information when available.
+- Support automatic GRAzz Berry usage according to configuration.
+- Integrate resource checks into maintenance/hunting workflows.
 
-  Uncommon:
-    regular_ball: greatball
-    with_item_ball: greatball
+### 🎒 Inventory
 
-  Common:
-    regular_ball: pokeball
-    with_item_ball: greatball
-```
+- Automatically check inventory.
+- Parse inventory pages and item information.
+- Monitor Poké Balls and catching resources.
+- Monitor Eggs, Incubators, Repels, Honey, GRAzz Berries, Lootboxes and other supported items.
+- Stop scanning when the required information has been found, where the corresponding logic is enabled.
 
-You can customize this mapping without changing the core hunting logic.
+### 🥚 Eggs
 
----
+- Monitor egg status.
+- Detect when an egg is ready to hatch.
+- Support automatic egg hatching.
+- Continue with a new egg cycle according to the configured workflow.
 
-## 🌟 Rare Pokémon Handling
+### 📦 Lootboxes
 
-Configured rarities can trigger special handling such as:
+- Monitor lootboxes in inventory.
+- Support automatic lootbox-related actions when configured.
+- Integrate lootbox checks into maintenance workflows.
 
-- Webhook notification
-- Pinning rare messages
-- `;m view <pokemon>` lookup
-- Custom Pokémon notifications
-- Post-rare anti-band/decoy handling
+### 🎣 Fishing
 
-Example:
+- Support fishing automation.
+- Monitor fishing resources such as PokéLures, Misty's Lure and Sea Flutes.
 
-```yaml
-notify_rarities:
-  - Golden
-  - Legendary
-  - Shiny
-  - Super Rare
+### ⚔️ Battles
 
-pin_rare: true
-```
+- Support automation for configured battle tasks.
+- Configure NPC, battle mode, HP switching and surrender thresholds.
+- Support solo battle mode.
+- Configure battle targets and limits.
 
-The `;m view` action is intentionally generated with an explicit Pokémon name rather than using a bare `;m view`.
+### 🏆 Daily Hunt & Quests
 
----
+- Check available quests.
+- Monitor Daily Hunt targets.
+- Process supported quest-related actions.
+- Handle daily rewards.
+- Run scheduled maintenance tasks.
 
-## 🥚 Eggs & Lootboxes
+### 🔄 Pokémon Release
 
-Maintenance includes periodic checks for:
+- Support automatic release of duplicate Pokémon according to configuration.
+- Check release locks before release actions.
+- Preview release actions where supported.
 
-- Eggs
-- Ready-to-hatch status
-- Egg holding
-- Lootboxes
-- Repels
-- Grazz Berries
-- Other configured inventory resources
+### 🔔 Notifications
 
-Example configuration:
+Configurable notifications for:
 
-```yaml
-egg_auto_hold: true
-lootbox_auto_repel: true
-lootbox_auto_grazz: true
-```
-
----
-
-## ⚔️ Battle Automation
-
-Battle automation supports configurable NPC/league behavior and HP thresholds.
-
-Example:
-
-```yaml
-battle_mode: solo
-battle_npc_id: 1
-battle_npc_max: 78
-battle_forfeit_hp: 0.18
-battle_switch_hp: 0.35
-```
-
-The battle system uses **heuristic HP-based decisions**. It should not be described as a complete type/STAB/damage-calculation AI.
-
----
-
-## 🗺️ Explore
-
-Explore supports configurable maps and a maximum step count.
-
-```yaml
-explore_max_steps: 75
-
-explore_maps:
-  - gm1
-  - gm2
-  - fire_map_1
-  - fire_map_2
-  - water_map_1
-  - water_map_three
-```
-
----
-
-## 🏴 Faction & 🔬 Research
-
-Faction features include:
-
-- Faction/clan status checks
-- Optional automatic donation
-- Faction hunt support
-- Configurable rarity whitelist
-- Faction-specific ball selection
-
-Research supports configurable exchanges for materials, relics, fossils and valuable items.
-
----
-
-## 🛠️ Maintenance & Inventory
-
-The maintenance layer coordinates periodic checks instead of requiring every subsystem to constantly query the inventory.
-
-It can inspect and act on:
-
-- Ball inventory
-- Eggs
-- Lootboxes
-- Repels
-- Grazz Berries
-- Quest/checklist state
-- Daily Hunt state
-- Other configured resources
-
-Inventory parsing supports multiple inventory-page responses and extracts item counts from the returned text.
-
----
-
-## 🔔 Notifications
-
-Webhook notifications can be configured for:
-
-- Rare Pokémon
-- Captcha events
-- Egg hatch events
-- Session events
 - Custom Pokémon
-- Other configured notifications
+- Rare Pokémon
+- Golden
+- Legendary
+- Shiny
+- Super Rare
+- Captcha
+- Egg hatch
+- Encounters
 
-Example:
+Discord webhook notifications can be configured.
+
+## ⚙️ Configuration
+
+Main configuration file:
+
+```text
+settings.yml
+```
+
+Example settings:
 
 ```yaml
 notify_enabled: true
@@ -255,312 +133,412 @@ notify_custom_pokemon: true
 notify_captcha: true
 notify_egg_hatch: true
 
-custom_notify_pokemon: []
+lootbox_auto_repel: true
+lootbox_auto_grazz: true
+
+egg_auto_hold: true
+
+pin_rare: true
+
+notify_rarities:
+  - Golden
+  - Legendary
+  - Shiny
+  - Super Rare
 ```
 
-**Never commit a real webhook URL to GitHub.** Store secrets in environment variables or a private local configuration file.
+> Note: A configuration option only works when the corresponding logic is actually implemented and called by the source.
 
----
+## 📱 Termux / Android
 
-## ⚙️ Configuration
+The project can be run on Android through Termux when Python and the required dependencies are available.
 
-The project uses:
-
-- `.env` for account/session/environment configuration
-- `settings.yml` for behavior and automation settings
-
-Copy the template:
-
-```bash
-cp .env.example .env
-```
-
-Then configure at minimum:
-
-```env
-DISCORD_TOKEN=your_discord_user_token_here
-CHANNEL_ID=123456789012345678
-
-ENABLE_HUNTING=True
-ENABLE_FISHING=True
-ENABLE_AUTO_BUY_BALLS=True
-ENABLE_RELEASE=True
-ENABLE_BATTLE=True
-ENABLE_DAILY=True
-ENABLE_AUXILIARY=True
-ENABLE_MAINTENANCE=True
-ENABLE_CHECKLIST=True
-ENABLE_EVENT=True
-```
-
-Optional systems:
-
-```env
-ENABLE_EXPLORE=False
-ENABLE_SWAP=False
-ENABLE_FACTION=False
-ENABLE_RESEARCH=False
-```
-
----
-
-## 🚀 Installation
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/pokemeow-tool.git
-cd pokemeow-tool
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it:
-
-**Linux / Termux**
-
-```bash
-source .venv/bin/activate
-```
-
-**Windows**
-
-```powershell
-.venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and `settings.yml`.
-
-### 5. Start
-
-```bash
-python main.py
-```
-
----
-
-## 📱 Termux
-
-The project can be run from an Android device using Termux, provided the required Python dependencies work in the user's environment.
-
-Typical setup:
+Example:
 
 ```bash
 pkg update
 pkg install python git
-git clone https://github.com/YOUR_USERNAME/pokemeow-tool.git
-cd pokemeow-tool
+git clone <repository-url>
+cd <repository-folder>
 pip install -r requirements.txt
 python main.py
 ```
 
----
-
-## 🎛️ Console Controls
-
-The project includes console-side mode controls and status/statistics handling.
-
-The exact enabled modes are controlled through `.env` and the scheduler configuration.
-
-Common controls include:
-
-| Key | Purpose |
-|---|---|
-| `h` | Hunting |
-| `f` | Fishing |
-| `b` | Battle |
-| `e` | Explore |
-| `w` | Swap |
-| `r` | Release |
-| `c` | Checklist |
-| `d` | Daily |
-| `v` | Event |
-| `a` | Auxiliary |
-| `g` | Faction |
-| `x` | Research |
-| `m` | Maintenance |
-| `s` | Statistics |
-| `p` | Pause |
-
----
-
-## 🧠 Architecture
-
-The project is organized into independent systems:
-
-```text
-pokemeow-tool/
-├── main.py
-├── bot.py
-├── settings.py
-├── settings.yml
-├── .env.example
-│
-├── modes/
-│   ├── pokemon.py
-│   ├── fish.py
-│   ├── battle.py
-│   ├── daily.py
-│   ├── eggs.py
-│   ├── lootbox.py
-│   ├── release.py
-│   ├── maintenance.py
-│   ├── quest.py
-│   ├── checklist.py
-│   ├── event.py
-│   ├── faction.py
-│   ├── research.py
-│   ├── explore.py
-│   ├── swap.py
-│   └── auxiliary.py
-│
-├── systems/
-│   ├── ball_selection.py
-│   ├── daily_hunt.py
-│   └── faction_hunt.py
-│
-├── helpers/
-│   ├── recovery.py
-│   ├── retry.py
-│   ├── antiband.py
-│   ├── rare_handler.py
-│   ├── inventory_parse.py
-│   ├── webhook.py
-│   └── ...
-│
-├── config/
-├── validators/
-└── tests/
-```
-
-This separation makes individual systems easier to configure, test and maintain.
-
----
-
-## 🧪 Testing
-
-The repository contains tests for important subsystems, including:
-
-- Ball selection
-- Strict rarity/ball mapping
-- Lootbox commands
-- Release behavior when no duplicates are available
-- Inventory maintenance
-- V3-related systems
-
-Run:
-
-```bash
-pytest
-```
-
----
+The actual startup file may differ depending on the source version.
 
 ## 🔐 Security
 
-Before making the repository public:
+**Never publish secrets to a public GitHub repository.**
 
-- Never commit `.env`
-- Never commit Discord tokens
-- Never commit real webhook URLs
-- Never commit API keys
-- Review `settings.yml` for secrets
-- Rotate any credential that has already been exposed
+Check for:
 
-Recommended `.gitignore`:
+- Discord webhook URLs
+- Tokens
+- Cookies / sessions
+- API keys
+- Account credentials
+- Other authentication information
 
-```gitignore
+Use environment variables or example configuration files when possible:
+
+```text
 .env
-*.log
-__pycache__/
-.pytest_cache/
-.venv/
+.env.example
+settings.example.yml
 ```
 
----
+Add secret files to `.gitignore`.
 
-## ⚠️ Disclaimer
+## 📁 Project Structure
 
-This is an **unofficial community project**.
+The exact structure depends on the source version. A typical organization may look like:
 
-PokéMeow and Discord are trademarks/services of their respective owners. This project is not affiliated with, sponsored by, or endorsed by them.
+```text
+├── main.py
+├── settings.yml
+├── requirements.txt
+├── src/
+│   ├── automation/
+│   ├── hunting/
+│   ├── inventory/
+│   ├── maintenance/
+│   └── ...
+└── README.md
+```
 
-Automated/selfbot behavior may violate Discord's Terms of Service and/or the rules of the service being automated. You are responsible for how you use this software.
+## 🚀 Highlights
 
----
+- ⚡ Multi-task automation
+- 🎯 Daily Hunt support
+- 🎱 Configurable Ball priority
+- 🟢 Repel & GRAzz management
+- 🥚 Egg automation
+- 📦 Lootbox support
+- 🎣 Fishing automation
+- ⚔️ Battle automation
+- 🎒 Inventory monitoring
+- 🔄 Duplicate release automation
+- 🔔 Discord notifications
+- 📱 Termux / Android support
 
-## 📌 Project Positioning
-
-Suggested short description:
-
-> **A configurable Python automation toolkit for PokéMeow — hunting, fishing, ball selection, battles, daily tasks, eggs, lootboxes, inventory maintenance, notifications and more.**
-
-Suggested repository title:
-
-> **PokéMeow Automation Tool — Discord Pokémon Bot Toolkit**
-
----
-
-## 🔎 Suggested GitHub Topics / SEO Keywords
-
-Use these as **GitHub repository Topics** rather than stuffing them into the README:
+## 🔎 GitHub SEO Keywords
 
 ```text
 pokemeow
 pokemeow-tool
-pokemeow-bot
 pokemeow-automation
+pokemeow-bot
 pokemon
 pokemon-bot
+pokemon-automation
+pokemon-catcher
+pokemon-catcher-bot
 discord
 discord-bot
 discord-automation
-pokemon-automation
-pokemon-catcher
-pokemon-hunting
 python
 python-bot
-automation
 termux
-discord-selfbot
-pokemeow-automation
+android
+pokemeow-automation-tool
 ```
 
-### Recommended primary keywords
+## ⚠️ Disclaimer
 
-If you want to prioritize only a few:
+This project is provided for personal research, learning and automation purposes.
 
-1. `pokemeow`
-2. `pokemeow-tool`
-3. `pokemeow-automation`
-4. `pokemon-automation`
-5. `pokemon-bot`
-6. `discord-automation`
-7. `pokemeow-bot`
-8. `python`
-9. `termux`
-10. `pokemon-catcher`
+Users are responsible for complying with Discord and PokéMeow rules and policies.
 
 ---
 
-## ⭐ Why this repository?
+# 🇻🇳 Tiếng Việt
 
-A single configurable project for users who want to automate repetitive PokéMeow workflows while keeping the automation logic modular and configurable.
+## 📌 Giới thiệu
 
-If you find the project useful, consider giving it a ⭐ on GitHub.
+**PokéMeow Tool** là bộ công cụ tự động hóa viết bằng Python, hỗ trợ giảm các thao tác lặp lại khi sử dụng PokéMeow trên Discord.
+
+Project tập trung vào việc tự động hóa và theo dõi quá trình săn bắt Pokémon, quản lý tài nguyên, Poké Ball, trứng, lootbox, câu cá, battle, nhiệm vụ hằng ngày và các chu kỳ bảo trì theo cấu hình.
+
+> ⚠️ Đây là project cộng đồng không chính thức và không thuộc hoặc được chứng nhận bởi PokéMeow, Discord hay chủ sở hữu tương ứng.
+
+## ✨ Tính năng
+
+### 🎯 Săn & bắt Pokémon
+
+- Tự động theo dõi Pokémon xuất hiện.
+- Ưu tiên Pokémon theo độ hiếm và cấu hình.
+- Hỗ trợ nhiều loại Poké Ball.
+- Có thể cấu hình thứ tự ưu tiên Ball.
+- Hỗ trợ xử lý Rare, Super Rare, Legendary và Shiny theo cấu hình.
+- Theo dõi catch rate và rarity streak.
+- Hỗ trợ mục tiêu Daily Hunt.
+- Hỗ trợ reroll hunt khi được cấu hình.
+
+### 🎱 Quản lý Poké Ball
+
+Hỗ trợ nhiều loại Ball, bao gồm:
+
+- Poké Ball
+- Great Ball
+- Ultra Ball
+- Master Ball
+- Premier Ball
+- Net Ball
+- Heavy Ball
+- Dive Ball
+- và các loại Ball khác được source hỗ trợ.
+
+Thứ tự ưu tiên Ball có thể được cấu hình theo logic của project.
+
+### 🟢 Repel & GRAzz
+
+- Theo dõi số lượng Repel trong inventory.
+- Hỗ trợ tự động sử dụng Repel.
+- Đọc thông tin `uses left` khi có.
+- Hỗ trợ tự động sử dụng GRAzz Berry theo cấu hình.
+- Kết hợp kiểm tra tài nguyên vào chu kỳ maintenance/hunt.
+
+### 🎒 Inventory
+
+- Tự động kiểm tra inventory.
+- Phân tích các trang inventory và thông tin item.
+- Theo dõi Poké Ball và tài nguyên bắt Pokémon.
+- Theo dõi Eggs, Incubators, Repels, Honey, GRAzz Berries, Lootboxes và các item được source hỗ trợ.
+- Có thể dừng quá trình quét khi đã tìm thấy thông tin cần thiết nếu logic tương ứng được bật.
+
+### 🥚 Trứng
+
+- Theo dõi trạng thái trứng.
+- Phát hiện khi trứng sẵn sàng nở.
+- Hỗ trợ tự động hatch trứng.
+- Tiếp tục chu kỳ với trứng mới theo workflow được cấu hình.
+
+### 📦 Lootbox
+
+- Theo dõi lootbox trong inventory.
+- Hỗ trợ các hành động tự động liên quan đến lootbox khi được cấu hình.
+- Kết hợp kiểm tra lootbox trong chu kỳ maintenance.
+
+### 🎣 Câu cá
+
+- Hỗ trợ tự động hóa fishing.
+- Theo dõi các tài nguyên câu cá như PokéLures, Misty's Lure và Sea Flutes.
+
+### ⚔️ Battle
+
+- Hỗ trợ tự động hóa các tác vụ battle được cấu hình.
+- Cấu hình NPC, chế độ battle, ngưỡng HP chuyển Pokémon và HP đầu hàng.
+- Hỗ trợ chế độ solo.
+- Có thể cấu hình mục tiêu và giới hạn battle.
+
+### 🏆 Daily Hunt & Nhiệm vụ
+
+- Kiểm tra nhiệm vụ.
+- Theo dõi Daily Hunt.
+- Xử lý các tác vụ nhiệm vụ được source hỗ trợ.
+- Nhận daily reward.
+- Chạy các tác vụ maintenance theo lịch.
+
+### 🔄 Release Pokémon
+
+- Hỗ trợ tự động release Pokémon trùng lặp theo cấu hình.
+- Kiểm tra release lock trước khi release.
+- Hỗ trợ preview thao tác release nếu source có hỗ trợ.
+
+### 🔔 Thông báo
+
+Có thể cấu hình thông báo cho:
+
+- Pokémon tùy chỉnh
+- Pokémon hiếm
+- Golden
+- Legendary
+- Shiny
+- Super Rare
+- Captcha
+- Egg hatch
+- Encounter
+
+Có thể cấu hình thông báo qua Discord webhook.
+
+## ⚙️ Cấu hình
+
+File cấu hình chính:
+
+```text
+settings.yml
+```
+
+Ví dụ:
+
+```yaml
+notify_enabled: true
+notify_custom_pokemon: true
+notify_captcha: true
+notify_egg_hatch: true
+
+lootbox_auto_repel: true
+lootbox_auto_grazz: true
+
+egg_auto_hold: true
+
+pin_rare: true
+
+notify_rarities:
+  - Golden
+  - Legendary
+  - Shiny
+  - Super Rare
+```
+
+> Lưu ý: một tùy chọn trong cấu hình chỉ có tác dụng khi logic tương ứng thực sự được triển khai và gọi trong source.
+
+## 📱 Termux / Android
+
+Project có thể chạy trên Android thông qua Termux nếu Python và các dependency cần thiết đã được cài đặt.
+
+Ví dụ:
+
+```bash
+pkg update
+pkg install python git
+git clone <repository-url>
+cd <repository-folder>
+pip install -r requirements.txt
+python main.py
+```
+
+Tên file khởi chạy thực tế có thể khác tùy phiên bản source.
+
+## 🔐 Bảo mật
+
+**Tuyệt đối không public secret lên GitHub.**
+
+Hãy kiểm tra:
+
+- Discord webhook
+- Token
+- Cookie / session
+- API key
+- Thông tin đăng nhập
+- Các thông tin xác thực khác
+
+Nên sử dụng:
+
+```text
+.env
+.env.example
+settings.example.yml
+```
+
+và thêm file chứa secret vào `.gitignore`.
+
+## 📁 Cấu trúc project
+
+Cấu trúc chính xác phụ thuộc phiên bản source. Một cấu trúc tham khảo:
+
+```text
+├── main.py
+├── settings.yml
+├── requirements.txt
+├── src/
+│   ├── automation/
+│   ├── hunting/
+│   ├── inventory/
+│   ├── maintenance/
+│   └── ...
+└── README.md
+```
+
+## 🚀 Điểm nổi bật
+
+- ⚡ Tự động hóa nhiều tác vụ
+- 🎯 Hỗ trợ Daily Hunt
+- 🎱 Ưu tiên Ball có thể cấu hình
+- 🟢 Quản lý Repel & GRAzz
+- 🥚 Tự động xử lý trứng
+- 📦 Hỗ trợ Lootbox
+- 🎣 Tự động câu cá
+- ⚔️ Tự động battle
+- 🎒 Theo dõi inventory
+- 🔄 Tự động release Pokémon trùng lặp
+- 🔔 Thông báo Discord
+- 📱 Hỗ trợ Termux / Android
+
+## 🔎 Từ khóa GitHub / SEO
+
+```text
+pokemeow
+pokemeow-tool
+pokemeow-automation
+pokemeow-bot
+pokemon
+pokemon-bot
+pokemon-automation
+pokemon-catcher
+pokemon-catcher-bot
+discord
+discord-bot
+discord-automation
+python
+python-bot
+termux
+android
+pokemeow-automation-tool
+```
+
+## ⚠️ Lưu ý
+
+Project được cung cấp cho mục đích nghiên cứu, học tập và tự động hóa cá nhân.
+
+Người sử dụng tự chịu trách nhiệm tuân thủ các quy định và chính sách của Discord và PokéMeow.
+
+---
+
+## 🏷️ GitHub Repository Info
+
+### Tên repository
+
+```text
+pokemeow-tool
+```
+
+### Title
+
+```text
+PokéMeow Tool — Discord Pokémon Automation Toolkit
+```
+
+### Mô tả ngắn
+
+```text
+Bộ công cụ tự động hóa PokéMeow bằng Python — săn bắt Pokémon, quản lý Ball, Daily Hunt, Repel, GRAzz, trứng, lootbox, fishing, battle, inventory, release và thông báo Discord.
+```
+
+### English Description
+
+```text
+Python automation toolkit for PokéMeow — hunting, catching, Ball management, Daily Hunt, Repel, GRAzz, eggs, lootboxes, fishing, battles, inventory, release and Discord notifications.
+```
+
+### GitHub Topics
+
+```text
+pokemeow
+pokemeow-tool
+pokemeow-automation
+pokemeow-bot
+pokemon
+pokemon-bot
+pokemon-automation
+pokemon-catcher
+pokemon-catcher-bot
+discord
+discord-bot
+discord-automation
+python
+python-bot
+termux
+android
+pokemeow-automation-tool
+```

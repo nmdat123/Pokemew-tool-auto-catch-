@@ -1,4 +1,4 @@
-# PokéMeow Bot Torch v3 – Feature Overview
+# PokéMeow AutoPlay Torch v3 – Feature Overview
 
 **Language / Ngôn ngữ:**  
 [English](#english) | [Tiếng Việt](#tiếng-việt)

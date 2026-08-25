@@ -716,3 +716,6 @@ Nhiều thao tác có min/max delay trong settings, ví dụ:
 - Hunt interval.
 - Fish interval.
 - Sh
+
+
+Nếu bạn đang có nhu cầu hãy issues

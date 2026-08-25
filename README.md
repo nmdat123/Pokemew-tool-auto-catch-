@@ -1,4 +1,4 @@
-# PokéMeow Bot v8.2 – Feature Overview
+# PokéMeow Tool v8.2 – Feature Overview
 
 > Tài liệu này mô tả **những chức năng hiện có trong source `bot_ready_v8_2_fixed`** sau khi rà soát các module `modes/`, `helpers/`, `systems/`, `config/`, `settings.yml`, `bot.py` và các test đi kèm.
 >
